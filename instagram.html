@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstaClone Pro</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background:#111827;
+        color:white;
+    }
+
+    .screen{
+        display:none;
+    }
+
+    .active-screen{
+        display:block;
+    }
+
+    /* LOGIN */
+
+    #login-screen{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#7c3aed,#2563eb);
+    }
+
+    .login-card{
+        background:white;
+        color:black;
+        padding:40px;
+        width:320px;
+        border-radius:20px;
+        text-align:center;
+        box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .login-card h1{
+        margin-bottom:20px;
+        color:#7c3aed;
+    }
+
+    input{
+        width:100%;
+        padding:12px;
+        margin:8px 0;
+        border-radius:10px;
+        border:none;
+        background:#f3f4f6;
+    }
+
+    button{
+        cursor:pointer;
+        border:none;
+    }
+
+    .login-btn{
+        width:100%;
+        padding:12px;
+        margin-top:10px;
+        border-radius:10px;
+        background:#7c3aed;
+        color:white;
+        font-weight:bold;
+        font-size:15px;
+    }
+
+    /* APP */
+
+    .header{
+        position:sticky;
+        top:0;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:15px 20px;
+        background:#1f2937;
+        border-bottom:1px solid #374151;
+        z-index:100;
+    }
+
+    .header h3{
+        color:#a78bfa;
+    }
+
+    .page{
+        display:none;
+        padding:15px;
+        max-width:500px;
+        margin:auto;
+        padding-bottom:90px;
+    }
+
+    .active-page{
+        display:block;
+    }
+
+    /* POSTS */
+
+    .post-card{
+        background:#1f2937;
+        border-radius:18px;
+        overflow:hidden;
+        margin-bottom:20px;
+        box-shadow:0 5px 15px rgba(0,0,0,0.4);
+    }
+
+    .post-header{
+        padding:15px;
+        font-weight:bold;
+        color:#c4b5fd;
+    }
+
+    .post-img{
+        width:100%;
+        height:350px;
+        object-fit:cover;
+    }
+
+    .caption{
+        padding:15px;
+    }
+
+    /* GRID */
+
+    .grid{
+        display:grid;
+        grid-template-columns:1fr 1fr 1fr;
+        gap:6px;
+        margin-top:15px;
+    }
+
+    .grid img{
+        width:100%;
+        height:120px;
+        object-fit:cover;
+        border-radius:10px;
+    }
+
+    /* NAV */
+
+    nav{
+        position:fixed;
+        bottom:0;
+        width:100%;
+        background:#1f2937;
+        display:flex;
+        justify-content:space-around;
+        padding:15px;
+        border-top:1px solid #374151;
+    }
+
+    .btn-nav{
+        background:none;
+        color:white;
+        font-size:24px;
+    }
+
+    .top-btn{
+        background:#374151;
+        color:white;
+        padding:8px 12px;
+        border-radius:10px;
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen" class="screen active-screen">
+
+    <div class="login-card">
+        <h1>InstaClone</h1>
+
+        <input type="text" id="user" placeholder="Usuario">
+
+        <input type="password" placeholder="Contraseña">
+
+        <button class="login-btn" onclick="login()">
+            Entrar
+        </button>
+    </div>
+
+</div>
+
+<!-- APP -->
+<div id="app-screen" class="screen">
+
+    <div class="header">
+
+        <button class="top-btn" onclick="goBack()">
+            ← Salir
+        </button>
+
+        <h3>InstaClone</h3>
+
+        <button class="top-btn" onclick="showPage('home')">
+            Inicio
+        </button>
+
+    </div>
+
+    <!-- HOME -->
+
+    <div id="home" class="page active-page">
+
+        <div class="post-card">
+
+            <div class="post-header">
+                @travel_world
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900"
+            class="post-img">
+
+            <div class="caption">
+                🌅 Atardecer increíble en la playa
+            </div>
+
+        </div>
+
+        <div class="post-card">
+
+            <div class="post-header">
+                @street_style
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=900"
+            class="post-img">
+
+            <div class="caption">
+                📸 Nueva sesión urbana
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <div id="search" class="page">
+
+        <input type="text" placeholder="🔍 Buscar...">
+
+        <div class="grid">
+
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300">
+
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300">
+
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300">
+
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300">
+
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=300">
+
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300">
+
+        </div>
+
+    </div>
+
+    <!-- REELS -->
+
+    <div id="reels" class="page">
+
+        <div class="post-card">
+
+            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=900"
+            class="post-img">
+
+            <div class="caption">
+                🎬 Reel creativo - @video_creator
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PROFILE -->
+
+    <div id="profile" class="page">
+
+        <div style="text-align:center; margin-bottom:20px;">
+
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300"
+            style="
+            width:90px;
+            height:90px;
+            border-radius:50%;
+            border:3px solid #8b5cf6;
+            object-fit:cover;
+            ">
+
+            <h2 style="margin-top:10px;">@tu_perfil</h2>
+
+        </div>
+
+        <div class="grid">
+
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=300">
+
+            <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=300">
+
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300">
+
+        </div>
+
+    </div>
+
+    <!-- NAV -->
+
+    <nav>
+
+        <button class="btn-nav" onclick="showPage('home')">🏠</button>
+
+        <button class="btn-nav" onclick="showPage('search')">🔍</button>
+
+        <button class="btn-nav" onclick="showPage('reels')">🎬</button>
+
+        <button class="btn-nav" onclick="showPage('profile')">👤</button>
+
+    </nav>
+
+</div>
+
+<script>
+
+function login(){
+
+    const user = document.getElementById("user").value;
+
+    if(user.trim() !== ""){
+
+        document.getElementById("login-screen")
+        .classList.remove("active-screen");
+
+        document.getElementById("app-screen")
+        .classList.add("active-screen");
+
+    }else{
+        alert("Ingresa un usuario");
+    }
+}
+
+function goBack(){
+
+    document.getElementById("app-screen")
+    .classList.remove("active-screen");
+
+    document.getElementById("login-screen")
+    .classList.add("active-screen");
+}
+
+function showPage(pageId){
+
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(page=>{
+        page.classList.remove("active-page");
+    });
+
+    document.getElementById(pageId)
+    .classList.add("active-page");
+}
+
+</script>
+
+</body>
+</html>

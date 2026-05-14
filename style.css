@@ -1,0 +1,16 @@
+body {
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+section {
+    background-color: #ffffff;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(248, 246, 246, 0.5);
+}
